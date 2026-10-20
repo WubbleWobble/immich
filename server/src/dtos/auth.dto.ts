@@ -25,6 +25,10 @@ export type AuthDto = {
   revealedLocks?: { albumIds: string[]; containerIds: string[] };
 };
 
+export const isMetadataHidden = (auth?: AuthDto) => !!auth?.sharedLink && !auth.sharedLink.showExif;
+
+export const isEditedOnly = (auth: AuthDto, edited = false) => !!auth.sharedLink || edited;
+
 const LoginCredentialSchema = z
   .object({
     email: toEmail.describe('User email').meta({ example: 'testuser@email.com' }),
