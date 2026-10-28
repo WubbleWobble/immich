@@ -294,7 +294,7 @@ export class DuplicateService extends BaseService {
    * visible asset), nor touched. Same rule as the list: hidden even when elevated unless revealed (spec §15.3).
    */
   private async getVisibleDuplicateGroup(auth: AuthDto, duplicateId: string) {
-    const group = await this.duplicateRepository.get(duplicateId);
+    const group = await this.duplicateRepository.get(auth.user.id, duplicateId);
     if (!group) {
       return;
     }
