@@ -5,16 +5,16 @@ import { getForAsset } from 'test/mappers.js';
 
 // GHSA-gjj9-fvfp-jw63: "Show metadata" off must hold on every endpoint that maps assets for a shared link,
 // POST /search/metadata included, so mapAsset applies it from the caller's auth.
-describe(mapAsset.name, () => {
-  const asset = () =>
-    getForAsset(
-      AssetFactory.from()
-        .owner()
-        .exif({ city: 'Somewhere', latitude: 51.5, longitude: -0.1 })
-        .face({}, (face) => face.person())
-        .build(),
-    );
+const asset = () =>
+  getForAsset(
+    AssetFactory.from()
+      .owner()
+      .exif({ city: 'Somewhere', latitude: 51.5, longitude: -0.1 })
+      .face({}, (face) => face.person())
+      .build(),
+  );
 
+describe(mapAsset.name, () => {
   it('strips metadata for a shared link without "Show metadata"', () => {
     const auth = AuthFactory.from().sharedLink({ showExif: false }).build();
 
