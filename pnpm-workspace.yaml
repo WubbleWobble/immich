@@ -30,6 +30,12 @@ allowBuilds:
   unrs-resolver: false
 overrides:
   canvas: 3.2.3
+  # ws <8.21 memory-exhaustion DoS; socket.io-adapter 2.5.7 pins ws ~8.20.1
+  socket.io-adapter: ^2.5.9
+  # one socket.io for @nestjs/platform-socket.io 12.1 and react-email (mixed copies break the gateway types)
+  socket.io: 4.8.3
+  # zero-attachment memory exhaustion fixed in 4.2.7
+  socket.io-parser: ^4.2.7
   sharp: ^0.35.3
   # 1.9.3-1.9.5 are confirmed broken
   tsc-alias: 1.9.2
