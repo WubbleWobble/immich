@@ -595,7 +595,9 @@ describe(AssetService.name, () => {
       };
 
       const unknown = await refusal(factory.uuid());
-      expect(unknown).toMatchObject({ status: 400, response: { message: 'Live photo video not found' } });
+      // Upstream's AssetUpdate check on the motion id (GHSA-9g87-8gwq-4xqp) now refuses first; the lock-aware access
+      // check refuses a hidden id the same way, so R51 still holds: hidden == unknown.
+      expect(unknown).toMatchObject({ status: 400, response: { message: 'Not found or no asset.update access' } });
       await expect(refusal(motion.id)).resolves.toEqual(unknown);
       await expect(
         ctx.database

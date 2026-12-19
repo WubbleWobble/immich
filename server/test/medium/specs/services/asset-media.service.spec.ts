@@ -800,10 +800,12 @@ describe(AssetService.name, () => {
       };
 
       const unknown = await refusalOf(upload(ordinary, randomUUID()));
+      // Upstream's AssetUpdate check on the motion id (GHSA-9g87-8gwq-4xqp) now refuses first; the lock-aware access
+      // check refuses a hidden id the same way, so R51 still holds: hidden == unknown.
       expect(unknown).toEqual({
         type: 'BadRequestException',
         status: 400,
-        response: { message: 'Live photo video not found', error: 'Bad Request', statusCode: 400 },
+        response: { message: 'Not found or no asset.update access', error: 'Bad Request', statusCode: 400 },
       });
       const before = await countAssets();
       for (const id of [motion.id, image.id]) {
