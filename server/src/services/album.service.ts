@@ -181,7 +181,7 @@ export class AlbumService extends BaseService {
     const isSmart = album.kind === AlbumKind.Smart;
 
     return {
-      ...mapAlbum(album),
+      ...mapAlbum(album, { auth }),
       // A shared-link visitor is authenticated as the link owner but holds no role of their own (review T4).
       viewerRole: auth.sharedLink ? null : (album.viewerRole ?? null),
       albumThumbnailAssetId: isSmart ? (album.cachedThumbnailAssetId ?? null) : album.albumThumbnailAssetId,
@@ -189,7 +189,8 @@ export class AlbumService extends BaseService {
       endDate: asDateTimeString((isSmart ? album.cachedEndDate : albumMetadataForIds?.endDate) ?? undefined),
       assetCount: isSmart ? (album.cachedAssetCount ?? 0) : (albumMetadataForIds?.assetCount ?? 0),
       lastModifiedAssetTimestamp: asDateTimeString(albumMetadataForIds?.lastModifiedAssetTimestamp ?? undefined),
-      contributorCounts: isShared ? await this.albumRepository.getContributorCounts(album.id) : undefined,
+      contributorCounts:
+        isShared && !auth.sharedLink ? await this.albumRepository.getContributorCounts(album.id) : undefined,
     };
   }
 

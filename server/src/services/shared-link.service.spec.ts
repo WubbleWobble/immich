@@ -53,6 +53,19 @@ describe(SharedLinkService.name, () => {
       expect(mocks.sharedLink.get).toHaveBeenCalledWith(authDto.user.id, authDto.sharedLink?.id);
     });
 
+    it('should not return album users (GHSA-jrj8-j4f9-9v85)', async () => {
+      const authDto = authStub.adminSharedLink;
+      const sharedLink = SharedLinkFactory.from()
+        .album({}, (builder) => builder.albumUser())
+        .build();
+      mocks.sharedLink.get.mockResolvedValue(getForSharedLink(sharedLink));
+
+      const response = await sut.getMine(authDto, []);
+
+      expect(sharedLink.album?.albumUsers.length).toBeGreaterThan(0);
+      expect(response.album).toMatchObject({ id: sharedLink.album!.id, albumUsers: [], shared: true });
+    });
+
     it('should not return metadata', async () => {
       const authDto = factory.auth({
         sharedLink: {

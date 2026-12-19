@@ -55,7 +55,7 @@ export class SharedLinkService extends BaseService {
     }
 
     return {
-      sharedLink: mapSharedLink(sharedLink, { stripAssetMetadata: !sharedLink.showExif }),
+      sharedLink: mapSharedLink(sharedLink, { stripAssetMetadata: !sharedLink.showExif, auth }),
       token: this.asToken({ id, password }),
     };
   }
@@ -72,7 +72,7 @@ export class SharedLinkService extends BaseService {
       throw new UnauthorizedException('Password required');
     }
 
-    return mapSharedLink(sharedLink, { stripAssetMetadata: !sharedLink.showExif });
+    return mapSharedLink(sharedLink, { stripAssetMetadata: !sharedLink.showExif, auth });
   }
 
   async get(auth: AuthDto, id: string): Promise<SharedLinkResponseDto> {
